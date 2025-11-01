@@ -1,0 +1,41 @@
+{
+  "buildCommand": "next build",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ],
+  "env": {
+    "NEXT_PUBLIC_STRIPE_KEY": "@stripe_publishable_key",
+    "STRIPE_SECRET_KEY": "@stripe_secret_key",
+    "STRIPE_WEBHOOK_SECRET": "@stripe_webhook_secret",
+    "NEXT_PUBLIC_MOONPAY_KEY": "@moonpay_publishable_key",
+    "MOONPAY_SECRET_KEY": "@moonpay_secret_key",
+    "COINGECKO_API_KEY": "@coingecko_api_key",
+    "DEBANK_API_KEY": "@debank_api_key",
+    "GROK_API_KEY": "@grok_api_key",
+    "TELEGRAM_BOT_TOKEN": "@telegram_bot_token"
+  }
+}

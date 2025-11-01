@@ -1,0 +1,43 @@
+ICON GENERATION INSTRUCTIONS
+=============================
+
+Generate app icons using one of these methods:
+
+METHOD 1: Online Generator
+1. Go to: https://icon.kitchen/
+2. Upload a logo (purple/green cyberpunk style)
+3. Select "All platforms"
+4. Download and extract to /public/icons/
+
+METHOD 2: ImageMagick (if installed)
+```bash
+# Create base 1024x1024 icon first
+convert -size 1024x1024 xc:"#9D4EDD" -gravity center \
+  -pointsize 200 -fill "#00FF41" -annotate +0+0 "B$" \
+  icon-1024.png
+
+# Generate all sizes
+for size in 72 96 128 144 152 192 384 512; do
+  convert icon-1024.png -resize ${size}x${size} public/icons/icon-${size}.png
+done
+```
+
+METHOD 3: Figma/Canva
+1. Design 1024x1024 icon with "B$" logo
+2. Export as PNG at multiple sizes
+3. Place in /public/icons/
+
+REQUIRED SIZES:
+- icon-72.png
+- icon-96.png
+- icon-128.png
+- icon-144.png
+- icon-152.png
+- icon-192.png (PWA minimum)
+- icon-384.png
+- icon-512.png (PWA maximum)
+
+COLOR SCHEME:
+- Background: #0A0E27 (cyber dark)
+- Primary: #9D4EDD (neon purple)
+- Accent: #00FF41 (neon green)
